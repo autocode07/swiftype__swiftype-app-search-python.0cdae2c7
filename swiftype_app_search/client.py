@@ -231,8 +231,7 @@ class Client:
         :param engine_name: Name of engine to search over.
         :param options: Dict of search options.
         """
-        endpoint = "engines/{}/click".format(engine_name)
-        return self.swiftype_session.request_ignore_response('post', endpoint, json=options)
+        return self._post("engines/{}/click".format(engine_name), options)
 
 
     @staticmethod
