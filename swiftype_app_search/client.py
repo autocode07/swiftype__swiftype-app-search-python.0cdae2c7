@@ -198,11 +198,9 @@ class Client:
             if 'options' in search:
                 options = search['options']
             else:
-                options = {}
+                pass
             options['query'] = search['query']
             return options
-
-        endpoint = "engines/{}/multi_search".format(engine_name)
         options = {
             'queries': list(map(build_options_from_search, searches))
         }
