@@ -199,7 +199,6 @@ class Client:
                 options = search['options']
             else:
                 options = {}
-            options['query'] = search['query']
             return options
 
         endpoint = "engines/{}/multi_search".format(engine_name)
