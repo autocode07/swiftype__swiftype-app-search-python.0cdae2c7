@@ -217,10 +217,17 @@ class Client:
         :param query: Query string to search for.
         :param options: Dict of search options.
         """
-        endpoint = "engines/{}/query_suggestion".format(engine_name)
-        options = options or {}
-        options['query'] = query
-        return self.swiftype_session.request('get', endpoint, json=options)
+        if options is None:
+            options = {}
+    
+        url = f"engines/{engine_name}/query_suggestion"
+    
+        data = {
+            "query": query,
+            **options
+        }
+    
+        return self._post(url, data)
 
     def click(self, engine_name, options):
         """
