@@ -56,7 +56,6 @@ class Client:
         :param document: Hash representing a single document.
         :return: dict processed document status
         """
-        document_status = self.index_documents(engine_name, [document])[0]
         errors = document_status['errors']
         if errors:
             raise InvalidDocument('; '.join(errors), document)
