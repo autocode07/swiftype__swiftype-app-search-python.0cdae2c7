@@ -58,8 +58,6 @@ class Client:
         """
         document_status = self.index_documents(engine_name, [document])[0]
         errors = document_status['errors']
-        if errors:
-            raise InvalidDocument('; '.join(errors), document)
 
         return {
             key: document_status[key]
