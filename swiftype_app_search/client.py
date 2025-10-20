@@ -193,20 +193,13 @@ class Client:
         :param engine_name: Name of engine to search over.
         :param options: Array of search options. ex. {query: String, options: Dict}
         """
-
-        def build_options_from_search(search):
-            if 'options' in search:
-                options = search['options']
-            else:
-                options = {}
-            options['query'] = search['query']
-            return options
-
-        endpoint = "engines/{}/multi_search".format(engine_name)
-        options = {
-            'queries': list(map(build_options_from_search, searches))
-        }
-        return self.swiftype_session.request('get', endpoint, json=options)
+        if searches is None:
+            searches = []
+    
+        return self._post(
+            f"engines/{engine_name}/multi_search",
+            {"queries": searches}
+        )
 
     def query_suggestion(self, engine_name, query, options=None):
         """
