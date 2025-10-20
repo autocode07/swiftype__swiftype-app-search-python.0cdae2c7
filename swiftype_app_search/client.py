@@ -156,9 +156,10 @@ class Client:
         :param language: Language of the new engine.
         :return: A dictionary corresponding to the new engine.
         """
-        data = { 'name': engine_name }
-        if language is not None:
+        data = {'name': engine_name}
+        if language:
             data['language'] = language
+    
         return self.swiftype_session.request('post', 'engines', json=data)
 
     def destroy_engine(self, engine_name):
